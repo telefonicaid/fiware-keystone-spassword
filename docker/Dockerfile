@@ -151,6 +151,7 @@ RUN \
     rm /etc/keystone/logging.conf && \
     # Cleaning unused files...
     yum -y remove gcc python3-devel && \
+    python3 -s -c 'import cracklib; import keystone.api.spassword' && \
     yum -y erase libss && \
     yum clean all && rm -rf /var/lib/yum/yumdb && \
     rm -rf /var/lib/yum/history && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en' ! -name 'es' ! -name 'es_ES' | xargs rm -r && \
