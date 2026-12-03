@@ -45,7 +45,7 @@ RUN \
     echo "INFO: install cracklib...\n" && \
     yum -y install cracklib gcc python3-devel && \
     yum localinstall -y --nogpgcheck cracklib-devel-2.9.6-27.el9.x86_64.rpm && \
-    pip3 install cracklib && \
+    pip3 install --target "$(python3 -s -c 'import sysconfig; print(sysconfig.get_path("platlib"))')" cracklib && \
     # Set keystone configuration
     openstack-config --set /etc/keystone/keystone.conf \
     DEFAULT public_port 5001  && \
@@ -149,6 +149,7 @@ RUN \
     rm /etc/keystone/logging.conf && \
     # Cleaning unused files...
     yum -y remove gcc python3-devel && \
+    python3 -s -c 'import cracklib; import keystone.api.spassword' && \
     yum -y erase libss && \
     yum clean all && rm -rf /var/lib/yum/yumdb && \
     rm -rf /var/lib/yum/history && find /usr/share/locale -mindepth 1 -maxdepth 1 ! -name 'en' ! -name 'es' ! -name 'es_ES' | xargs rm -r && \
